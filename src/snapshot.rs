@@ -221,6 +221,11 @@ pub fn parse_version(output: &str) -> Option<String> {
 
 fn probe_version(path: &PathBuf, args: &[&str]) -> Option<String> {
     let output = Command::new(path).args(args).output().ok()?;
+    if !output.status.success() {
+        // e.g. `dotnet --version` with only the runtime installed:
+        // the tool exists, but there is no honest version to report.
+        return None;
+    }
     let stdout = String::from_utf8_lossy(&output.stdout);
     if let Some(v) = parse_version(&stdout) {
         return Some(v);
