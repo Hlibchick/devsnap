@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a tool to detect or a capability to add
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should DevSnap capture or do?
+      description: Remember the ground rules — snapshot/diff read-only, restore only with --apply.
+    validations:
+      required: true

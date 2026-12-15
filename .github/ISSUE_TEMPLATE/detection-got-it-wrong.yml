@@ -1,0 +1,24 @@
+name: Detection got it wrong
+description: DevSnap missed a tool, invented one, or read a version wrong
+labels: ["detection"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Which tool?
+      placeholder: "python"
+    validations:
+      required: true
+  - type: textarea
+    id: reported
+    attributes:
+      label: What did DevSnap report?
+    validations:
+      required: true
+  - type: textarea
+    id: reality
+    attributes:
+      label: What is actually true on your machine?
+      description: Where is the tool installed, what does its --version print?
+    validations:
+      required: true

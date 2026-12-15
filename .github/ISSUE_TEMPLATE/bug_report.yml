@@ -1,0 +1,31 @@
+name: Bug report
+description: Something in DevSnap is broken or crashes
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: DevSnap version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: "devsnap snapshot"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Paste the full output. Snapshots may contain your username in paths — remove anything personal first.
+    validations:
+      required: true
