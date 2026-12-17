@@ -6,6 +6,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Nine more tools in the catalog (32 total): pnpm, Yarn, uv,
+  pipx, Poetry, Terraform, AWS CLI, Azure CLI and Google
+  Cloud SDK. pipx and Poetry have no winget package, so they
+  are captured and diffed but not auto-installed by restore.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added

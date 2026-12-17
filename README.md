@@ -37,10 +37,11 @@ devsnap diff old.json new.json
 
 ## What it captures
 
-- **23 dev tools** detected in PATH with their versions: Git,
+- **32 dev tools** detected in PATH with their versions: Git,
   Python, Node, npm, Deno, Bun, Cargo, rustc, Go, Java, .NET,
   Ruby, PHP, Docker, kubectl, GitHub CLI, VS Code, CMake, Ninja,
-  FFmpeg, Ollama, PowerShell, winget.
+  FFmpeg, Ollama, PowerShell, winget, pnpm, Yarn, uv, pipx, Poetry,
+  Terraform, AWS CLI, Azure CLI, Google Cloud SDK.
 - **VS Code extensions**, so your editor feels like home again.
 - **PATH entries**, in order — the silent source of half of all
   "works on my machine" mysteries.

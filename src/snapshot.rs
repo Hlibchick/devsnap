@@ -156,6 +156,60 @@ pub const CATALOG: &[ToolSpec] = &[
         version_args: &["--version"],
         winget_id: None,
     },
+    ToolSpec {
+        name: "pnpm",
+        commands: &["pnpm"],
+        version_args: &["--version"],
+        winget_id: Some("pnpm.pnpm"),
+    },
+    ToolSpec {
+        name: "yarn",
+        commands: &["yarn"],
+        version_args: &["--version"],
+        winget_id: Some("Yarn.Yarn"),
+    },
+    ToolSpec {
+        name: "uv",
+        commands: &["uv"],
+        version_args: &["--version"],
+        winget_id: Some("astral-sh.uv"),
+    },
+    ToolSpec {
+        name: "pipx",
+        commands: &["pipx"],
+        version_args: &["--version"],
+        winget_id: None,
+    },
+    ToolSpec {
+        name: "poetry",
+        commands: &["poetry"],
+        version_args: &["--version"],
+        winget_id: None,
+    },
+    ToolSpec {
+        name: "terraform",
+        commands: &["terraform"],
+        version_args: &["--version"],
+        winget_id: Some("Hashicorp.Terraform"),
+    },
+    ToolSpec {
+        name: "aws",
+        commands: &["aws"],
+        version_args: &["--version"],
+        winget_id: Some("Amazon.AWSCLI"),
+    },
+    ToolSpec {
+        name: "az",
+        commands: &["az"],
+        version_args: &["--version"],
+        winget_id: Some("Microsoft.AzureCLI"),
+    },
+    ToolSpec {
+        name: "gcloud",
+        commands: &["gcloud"],
+        version_args: &["--version"],
+        winget_id: Some("Google.CloudSDK"),
+    },
 ];
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -303,6 +357,39 @@ mod tests {
             Some("v20.11.0".to_string())
         );
         assert_eq!(parse_version(""), None);
+    }
+
+    #[test]
+    fn catalog_has_no_duplicates() {
+        let mut names: Vec<&str> = CATALOG.iter().map(|t| t.name).collect();
+        names.sort_unstable();
+        let total = names.len();
+        names.dedup();
+        assert_eq!(names.len(), total, "duplicate tool name in catalog");
+
+        let mut commands: Vec<&str> = CATALOG
+            .iter()
+            .flat_map(|t| t.commands.iter().copied())
+            .collect();
+        let total = commands.len();
+        commands.sort_unstable();
+        commands.dedup();
+        assert_eq!(commands.len(), total, "duplicate command in catalog");
+
+        let mut ids: Vec<&str> = CATALOG.iter().filter_map(|t| t.winget_id).collect();
+        let total = ids.len();
+        ids.sort_unstable();
+        ids.dedup();
+        assert_eq!(ids.len(), total, "duplicate winget id in catalog");
+
+        for tool in CATALOG {
+            assert!(!tool.commands.is_empty(), "{} has no command", tool.name);
+            assert!(
+                !tool.version_args.is_empty(),
+                "{} has no version args",
+                tool.name
+            );
+        }
     }
 
     #[test]
