@@ -56,8 +56,14 @@ Download the latest Windows binary from
 [Releases](https://github.com/Hlibchick/devsnap/releases) — no Rust
 or compiler needed:
 
-1. Download `devsnap-v0.1.0-windows-x64.zip` and unzip it anywhere.
+1. Download `devsnap-v0.1.1-windows-x64.zip` and unzip it anywhere.
 2. Run `.\devsnap.exe snapshot` from that folder.
+
+PowerShell notes: run the exe with the `.\` prefix (PowerShell does
+not run programs from the current folder by bare name, so the bare
+`devsnap ...` commands below assume it is on your PATH), and if
+Windows SmartScreen warns about the unsigned binary, choose
+**More info -> Run anyway**. No admin rights are needed.
 
 ### Build from source (developers)
 
@@ -70,7 +76,11 @@ Prerequisites:
 
 - [Rust](https://rustup.rs/) (stable, MSVC toolchain)
 - Visual Studio Build Tools 2022 with the **Desktop development with
-  C++** workload (MSVC compiler + Windows SDK)
+  C++** workload (MSVC compiler + Windows SDK). Install it with winget:
+
+  ```powershell
+  winget install Microsoft.VisualStudio.2022.BuildTools --override "--passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+  ```
 
 Then:
 
