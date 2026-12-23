@@ -205,6 +205,20 @@ pub const CATALOG: &[ToolSpec] = &[
         winget_id: Some("Microsoft.AzureCLI"),
     },
     ToolSpec {
+        name: "gradle",
+        commands: &["gradle"],
+        version_args: &["--version"],
+        // No winget package (checked winget-pkgs, Dec 2026):
+        // captured and diffed, not auto-installed by restore.
+        winget_id: None,
+    },
+    ToolSpec {
+        name: "maven",
+        commands: &["mvn"],
+        version_args: &["--version"],
+        winget_id: None,
+    },
+    ToolSpec {
         name: "gcloud",
         commands: &["gcloud"],
         version_args: &["--version"],

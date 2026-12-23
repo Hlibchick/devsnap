@@ -37,11 +37,13 @@ devsnap diff old.json new.json
 
 ## What it captures
 
-- **32 dev tools** detected in PATH with their versions: Git,
+- **34 dev tools** detected in `main` (the v0.1.1 zip detects 32) in PATH with their versions: Git,
   Python, Node, npm, Deno, Bun, Cargo, rustc, Go, Java, .NET,
   Ruby, PHP, Docker, kubectl, GitHub CLI, VS Code, CMake, Ninja,
   FFmpeg, Ollama, PowerShell, winget, pnpm, Yarn, uv, pipx, Poetry,
-  Terraform, AWS CLI, Azure CLI, Google Cloud SDK.
+  Terraform, AWS CLI, Azure CLI, Google Cloud SDK, Gradle, Maven.
+  Gradle and Maven have no winget package, so restore captures
+  and diffs them but does not auto-install them.
 - **VS Code extensions**, so your editor feels like home again.
 - **PATH entries**, in order — the silent source of half of all
   "works on my machine" mysteries.

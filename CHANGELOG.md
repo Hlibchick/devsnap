@@ -6,6 +6,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Gradle and Maven in the catalog (34 total). Neither has a
+  winget package, so they are captured and diffed but not
+  auto-installed by restore.
+
 ## [0.1.1] - 2026-12-22
 
 ### Added
