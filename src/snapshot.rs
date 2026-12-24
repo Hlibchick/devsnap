@@ -2,7 +2,7 @@
 //! where they live, and what versions they report.
 
 use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -303,6 +303,16 @@ fn probe_version(path: &PathBuf, args: &[&str]) -> Option<String> {
     parse_version(&stderr)
 }
 
+/// Windows ships `python.exe` stubs in WindowsApps that only open the
+/// Store. Real Store apps there (winget, pwsh) do report a version.
+fn is_store_stub(path: &Path, version: Option<&str>) -> bool {
+    version.is_none()
+        && path
+            .to_string_lossy()
+            .to_lowercase()
+            .contains(r"\microsoft\windowsapps\")
+}
+
 fn vscode_extensions() -> Vec<String> {
     let Some(code) = which("code") else {
         return Vec::new();
@@ -326,6 +336,9 @@ pub fn capture() -> Snapshot {
         for command in spec.commands {
             if let Some(path) = which(command) {
                 let version = probe_version(&path, spec.version_args);
+                if is_store_stub(&path, version.as_deref()) {
+                    continue;
+                }
                 tools.push(ToolState {
                     name: spec.name.to_string(),
                     path: path.display().to_string(),
@@ -371,6 +384,14 @@ mod tests {
             Some("v20.11.0".to_string())
         );
         assert_eq!(parse_version(""), None);
+    }
+
+    #[test]
+    fn store_stub_is_not_an_installed_tool() {
+        let stub = Path::new(r"C:\Users\x\AppData\Local\Microsoft\WindowsApps\python.exe");
+        assert!(is_store_stub(stub, None));
+        assert!(!is_store_stub(stub, Some("Python 3.12.10")));
+        assert!(!is_store_stub(Path::new(r"C:\dotnet\dotnet.exe"), None));
     }
 
     #[test]

@@ -14,6 +14,8 @@ pub struct Diff {
     pub extensions_removed: Vec<String>,
     pub path_added: Vec<String>,
     pub path_removed: Vec<String>,
+    /// Entries present in both snapshots resolve in a different order.
+    pub path_reordered: bool,
 }
 
 impl Diff {
@@ -25,6 +27,7 @@ impl Diff {
             && self.extensions_removed.is_empty()
             && self.path_added.is_empty()
             && self.path_removed.is_empty()
+            && !self.path_reordered
     }
 }
 
@@ -34,6 +37,14 @@ fn set_diff(a: &[String], b: &[String]) -> (Vec<String>, Vec<String>) {
     let added = set_b.difference(&set_a).map(|s| (*s).clone()).collect();
     let removed = set_a.difference(&set_b).map(|s| (*s).clone()).collect();
     (added, removed)
+}
+
+/// Entries of `a` that are also in `b`, in order, first occurrence only.
+fn common_in_order<'a>(a: &'a [String], b: &[String]) -> Vec<&'a String> {
+    let mut seen = BTreeSet::new();
+    a.iter()
+        .filter(|e| b.contains(e) && seen.insert(*e))
+        .collect()
 }
 
 /// Diff `new` against `old`: added means present in `new`, absent in `old`.
@@ -63,6 +74,8 @@ pub fn diff(old: &Snapshot, new: &Snapshot) -> Diff {
     let (path_added, path_removed) = set_diff(&old.path_entries, &new.path_entries);
     result.path_added = path_added;
     result.path_removed = path_removed;
+    result.path_reordered = common_in_order(&old.path_entries, &new.path_entries)
+        != common_in_order(&new.path_entries, &old.path_entries);
     result
 }
 
@@ -95,6 +108,9 @@ pub fn print_human(d: &Diff) {
     section("VS Code extensions removed:", &d.extensions_removed, "-");
     section("PATH entries added:", &d.path_added, "+");
     section("PATH entries removed:", &d.path_removed, "-");
+    if d.path_reordered {
+        println!("PATH order changed: a different copy of a tool may win.");
+    }
 }
 
 #[cfg(test)]
@@ -125,6 +141,16 @@ mod tests {
     fn identical_snapshots_have_empty_diff() {
         let a = snap(vec![("git", Some("2.47"))], vec!["a.b"], vec!["C:\\x"]);
         assert!(diff(&a, &a).is_empty());
+    }
+
+    #[test]
+    fn detects_path_reorder_but_not_plain_additions() {
+        let old = snap(vec![], vec![], vec!["C:\\a", "C:\\b"]);
+        let swapped = snap(vec![], vec![], vec!["C:\\b", "C:\\a"]);
+        let added = snap(vec![], vec![], vec!["C:\\new", "C:\\a", "C:\\b", "C:\\a"]);
+        assert!(diff(&old, &swapped).path_reordered);
+        assert!(!diff(&old, &swapped).is_empty());
+        assert!(!diff(&old, &added).path_reordered);
     }
 
     #[test]

@@ -9,6 +9,7 @@ mod diff;
 mod snapshot;
 
 use snapshot::{Snapshot, CATALOG};
+use std::path::PathBuf;
 use std::process::ExitCode;
 
 const HELP: &str = "\
@@ -162,6 +163,30 @@ fn restore_plan(snap: &Snapshot, current: &Snapshot) -> Vec<Vec<String>> {
     commands
 }
 
+/// Full path of a program to run. `Command` only finds `.exe` files by
+/// bare name, and VS Code's CLI is `code.cmd`.
+fn resolve_program(name: &str) -> PathBuf {
+    if let Some(path) = snapshot::which(name) {
+        return path;
+    }
+    if name == "code" {
+        // winget may have installed VS Code moments ago; this process
+        // still has the old PATH, so check the default locations.
+        for (var, dir) in [
+            ("LOCALAPPDATA", r"Programs\Microsoft VS Code\bin\code.cmd"),
+            ("ProgramFiles", r"Microsoft VS Code\bin\code.cmd"),
+        ] {
+            if let Some(root) = std::env::var_os(var) {
+                let path = PathBuf::from(root).join(dir);
+                if path.is_file() {
+                    return path;
+                }
+            }
+        }
+    }
+    PathBuf::from(name)
+}
+
 fn cmd_restore(args: &[String]) -> Result<u8, String> {
     let apply = args.iter().any(|a| a == "--apply");
     let files: Vec<&String> = args.iter().filter(|a| !a.starts_with("--")).collect();
@@ -194,7 +219,10 @@ fn cmd_restore(args: &[String]) -> Result<u8, String> {
     let mut failures = 0;
     for cmd in &plan {
         println!("> {}", cmd.join(" "));
-        match std::process::Command::new(&cmd[0]).args(&cmd[1..]).status() {
+        match std::process::Command::new(resolve_program(&cmd[0]))
+            .args(&cmd[1..])
+            .status()
+        {
             Ok(status) if status.success() => {}
             Ok(status) => {
                 failures += 1;
