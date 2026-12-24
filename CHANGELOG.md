@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-24
+
 ### Added
 - Gradle and Maven in the catalog (34 total). Neither has a
   winget package, so they are captured and diffed but not
@@ -45,6 +47,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - CI (fmt, clippy, tests on Windows) and a release workflow that
   publishes a Windows x64 zip with a SHA-256 checksum.
 
-[Unreleased]: https://github.com/Hlibchick/devsnap/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Hlibchick/devsnap/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/Hlibchick/devsnap/releases/tag/v0.1.2
 [0.1.1]: https://github.com/Hlibchick/devsnap/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Hlibchick/devsnap/releases/tag/v0.1.0

@@ -1,6 +1,6 @@
 [package]
 name = "devsnap"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 description = "Snapshot your Windows dev machine and restore it on a new one"
 license = "MIT"

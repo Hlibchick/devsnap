@@ -37,7 +37,7 @@ devsnap diff old.json new.json
 
 ## What it captures
 
-- **34 dev tools** detected in `main` (the v0.1.1 zip detects 32) in PATH with their versions: Git,
+- **34 dev tools** detected in PATH with their versions: Git,
   Python, Node, npm, Deno, Bun, Cargo, rustc, Go, Java, .NET,
   Ruby, PHP, Docker, kubectl, GitHub CLI, VS Code, CMake, Ninja,
   FFmpeg, Ollama, PowerShell, winget, pnpm, Yarn, uv, pipx, Poetry,
@@ -58,7 +58,7 @@ Download the latest Windows binary from
 [Releases](https://github.com/Hlibchick/devsnap/releases) — no Rust
 or compiler needed:
 
-1. Download `devsnap-v0.1.1-windows-x64.zip` and unzip it anywhere.
+1. Download `devsnap-v0.1.2-windows-x64.zip` and unzip it anywhere.
 2. Run `.\devsnap.exe snapshot` from that folder.
 
 PowerShell notes: run the exe with the `.\` prefix (PowerShell does
